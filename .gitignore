@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+node_modules/
+# rebuilt by setup.sh and build.sh
+/beat/base/
+# local test runs
+runs/

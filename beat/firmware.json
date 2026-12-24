@@ -1,0 +1,6 @@
+{
+  "name": "DSB FM",
+  "version": "1.0-beta",
+  "identity": "FM-1_97",
+  "options": { "usb_audio": true, "trs_midi": true, "midi_clock": true, "bluetooth": false }
+}

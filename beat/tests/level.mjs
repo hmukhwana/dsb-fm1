@@ -1,0 +1,9 @@
+// How loud each part and the opening beat are, before the MASTER knob: level.mjs [OUT.wav]
+import { writeFileSync } from 'node:fs'; import { boot, recorded, hands, BLACK, WHITE } from './lib.mjs';
+const u = await recorded(), h = hands(u); u.x.web_master(1023); const out = [];
+const go = (n, name) => { let pk = 0, s = 0, c = 0; u.run(n, null, o => { for (const v of o) { pk = Math.max(pk, Math.abs(v)); s += v * v; c++; out.push(v); } }); console.log(name.padEnd(22), 'peak', pk.toFixed(3), 'rms', Math.sqrt(s / c).toFixed(3)); };
+h.btn('SEQ'); [0, 6, 10].forEach(i => h.tap(WHITE[i])); h.btn('ARP'); h.btn('SEQ'); h.knob(3, 14); h.tap(WHITE[0]); h.btn('PLAY'); go(1880, 'whole beat');
+for (let p = 0; p < 4; p++) { for (let k = 0; k < 4; k++) if (k !== p) h.tap(BLACK[k]); u.run(200), go(940, ['drums', 'sample', 'bass', 'keys'][p] + ' alone'); for (let k = 0; k < 4; k++) if (k !== p) h.tap(BLACK[k]); }
+h.btn('ENV'); for (const s of ['bell', 'organ', 'pad']) { h.knob(1, 1); for (let k = 0; k < 3; k++) h.tap(BLACK[k]); u.run(200), go(940, s); for (let k = 0; k < 3; k++) h.tap(BLACK[k]); }
+h.btn('SEL'); h.btn('SEL'); h.btn('SEL'); for (const s of ['round', 'fm sub']) { h.knob(1, 1); for (const k of [0, 1, 3]) h.tap(BLACK[k]); u.run(200), go(940, s); for (const k of [0, 1, 3]) h.tap(BLACK[k]); }
+if (process.argv[2]) { const b = Buffer.alloc(44 + out.length * 2); b.write('RIFF'); b.writeUInt32LE(36 + out.length * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(44100, 24); b.writeUInt32LE(88200, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(out.length * 2, 40); out.forEach((v, i) => b.writeInt16LE(Math.max(-32768, Math.min(32767, Math.round(v * 32767))), 44 + i * 2)); writeFileSync(process.argv[2], b); }
