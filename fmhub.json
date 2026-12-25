@@ -1,9 +1,12 @@
 {
   "what": "A sampling beat machine for hip-hop and R&B. Record 12 seconds over USB, chop it across the keys, add drums, bass and chords that follow the sample's key, then build patterns and a song. Scratch moves, tube, space and pump effects, and MIDI clock sync with HS-DSB on the Akai MPC Sample.",
   "author": "Henry Skillz",
-  "kinds": ["groove"],
+  "kinds": [
+    "groove"
+  ],
   "cheat": "https://hsdsb.app/fm1/guide",
   "image": "docs/card.png",
   "color": "#FF6257",
-  "sounds": "CC0: TR-808 kick, snare, hat and bell recordings by Michael Fischer. Every other sound is synthesised in code."
+  "sounds": "CC0: TR-808 kick, snare, hat and bell recordings by Michael Fischer. Every other sound is synthesised in code.",
+  "verify": "hub-473db7f4"
 }
