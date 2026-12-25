@@ -26,6 +26,10 @@ Tests on the emulator: `node beat/tests/beat.mjs` (and the other `beat/tests/*.m
 - `beat/src/kit.h` and `beat/src/art.h` are made by `beat/assets.py` from files that are not all in this repository (the DSB logo master and four drum recordings). The generated files are here, so the build does not need them.
 - `kits/` makes the synthesised drum kits. `board-art/` is the picture behind the start screen and how it was drawn.
 
+## Other firmwares and your saved work
+
+DSB FM-1 cannot read projects or samples saved by other FM-1 firmwares, and saving a beat writes over the area they use. Back up your FM-1 before installing.
+
 ## Licence
 
 GPL-3.0-only. See `LICENSE` and `NOTICE.md`. No warranty: installing firmware can leave a device unusable.
