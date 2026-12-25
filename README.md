@@ -1,6 +1,6 @@
 # DSB FM-1
 
-Beat machine firmware for the M-VAVE FM-1: sampling, chops, a step sequencer, effects, and tempo sync with HS-DSB on the Akai MPC Sample. This is the complete source of the **1.0 Beta** release.
+Beat machine firmware for the M-VAVE FM-1: sampling, chops, a step sequencer, effects, and tempo sync with HS-DSB on the Akai MPC Sample. This is the complete source of the **1.0.1 Beta** release.
 
 - Install it from a browser: https://hsdsb.app/fm1/install
 - Guide: https://hsdsb.app/fm1/guide
@@ -11,11 +11,13 @@ Needs Docker, Python 3 and git.
 
 ```sh
 sh setup.sh        # unpacks the base (foma) into beat/base
-sh beat/build.sh   # writes beat/base/build/dsb-fm-1.0-beta.fwsc and the emulator
+sh beat/build.sh   # writes beat/base/build/dsb-fm-1.0.1-beta.fwsc and the emulator
 ```
 
-The build is reproducible. Tag `v1.0-beta` gives a package with SHA-256
-`f407bc90c7a7c9b390080d4d252793b9f706803b64356c12bc79ead638c39340`, the same file the installer page serves.
+The build is reproducible. Tag `v1.0.1-beta` gives a package with SHA-256
+`24ed4ec5bd707ccb7dbe0702488a0ca87abfc34be54bc15d6eaa5e525588617b`, the same file the installer page serves.
+
+1.0.1 Beta is 1.0 Beta with its own identity, `FM-1_18716`. 1.0 Beta answered as `FM-1_970`, which another firmware already uses. Tag `v1.0-beta` still builds that release (`f407bc90...`).
 
 Tests on the emulator: `node beat/tests/beat.mjs` (and the other `beat/tests/*.mjs`). `beat/tests/hardware.py` drives a real FM-1 over USB.
 
