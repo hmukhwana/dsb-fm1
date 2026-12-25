@@ -16,7 +16,7 @@ R = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(R / "base/tools"))
 import flash as f
 RATE, LO, HI = 44100, 0x97000, 0xE0000
-IDENT = "FM-1_97"
+IDENT = "FM-1_187"
 MODE = ["ready", "waiting for sound", "recording", "recorded", "soak", "saving", "loading"]
 RES = ["-", "PASS", "FAIL", "PASS, no USB sound"]
 

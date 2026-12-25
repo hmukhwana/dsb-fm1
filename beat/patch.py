@@ -6,6 +6,11 @@ subprocess.run(["git", "checkout", "-q", "."], cwd=B, check=True)
 for f in (B / "src").glob("*"): f.unlink()
 for f in (R / "src").glob("*"): shutil.copy(f, B / "src")
 shutil.copy(R / "firmware.json", B); shutil.copy(R / "test_api.h", B / "platform")
+# The hub's three-digit identities are all taken: firmware.json may name the whole identity ("product").
+_p = B / "tools/build.py"; _s = _p.read_text()
+_a, _b = 'c["product"] = c["identity"] + m[2][-1]', r'FM-1_\d{3}"'
+assert _s.count(_a) == 1 and _s.count(_b) == 1
+_p.write_text(_s.replace(_a, 'c["product"] = c.get("product") or c["identity"] + m[2][-1]').replace(_b, r'FM-1_\d{3,15}"'))
 def sub(name, *pairs):
     p = B / "platform" / name; s = p.read_text()
     for a, b in pairs:
